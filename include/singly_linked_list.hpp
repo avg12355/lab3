@@ -42,11 +42,9 @@ public:
         using reference = T&;
 
         explicit iterator(Node* node = nullptr) : m_node(node) {}
-
         T& operator*() const { return m_node->data; }
         T* operator->() const { return &m_node->data; }
-
-        iterator& operator++() { m_node = m_node->next; return *this; }
+        iterator& operator++() {if (m_node) m_node = m_node->next; return *this; }
         iterator operator++(int) { iterator tmp = *this; ++(*this); return tmp; }
 
         bool operator==(const iterator& other) const { return m_node == other.m_node; }

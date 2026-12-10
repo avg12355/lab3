@@ -89,11 +89,52 @@ public:
     T& operator[](size_t index) { return m_data[index]; }
     const T& operator[](size_t index) const { return m_data[index]; }
 
-    using iterator = T*;
-    using const_iterator = const T*;
+    class iterator {
+    private:
+        T* m_ptr;
+    public:
+        using iterator_category = std::forward_iterator_tag; 
+        using value_type = T;
+        using difference_type = std::ptrdiff_t;
+        using pointer = T*;
+        using reference = T&;
 
-    iterator begin() { return m_data; }
-    iterator end() { return m_data + m_size; }
-    const_iterator begin() const { return m_data; }
-    const_iterator end() const { return m_data + m_size; }
+        explicit iterator(T* ptr = nullptr) : m_ptr(ptr) {}
+
+        T& operator*() const { return *m_ptr; }
+        T& get() const { return *m_ptr; }
+
+        iterator& operator++() { ++m_ptr; return *this; }
+        iterator operator++(int) { iterator tmp = *this; ++(*this); return tmp; }
+
+        bool operator==(const iterator& other) const { return m_ptr == other.m_ptr; }
+        bool operator!=(const iterator& other) const { return m_ptr != other.m_ptr; }
+    };
+
+    class const_iterator {
+    private:
+        const T* m_ptr;
+    public:
+        using iterator_category = std::forward_iterator_tag;
+        using value_type = T;
+        using difference_type = std::ptrdiff_t;
+        using pointer = const T*;
+        using reference = const T&;
+
+        explicit const_iterator(const T* ptr = nullptr) : m_ptr(ptr) {}
+
+        const T& operator*() const { return *m_ptr; }
+        const T& get() const { return *m_ptr; }
+
+        const_iterator& operator++() { ++m_ptr; return *this; }
+        const_iterator operator++(int) { const_iterator tmp = *this; ++(*this); return tmp; }
+
+        bool operator==(const const_iterator& other) const { return m_ptr == other.m_ptr; }
+        bool operator!=(const const_iterator& other) const { return m_ptr != other.m_ptr; }
+    };
+
+    iterator begin() { return iterator(m_data); }
+    iterator end() { return iterator(m_data + m_size); }
+    const_iterator begin() const { return const_iterator(m_data); }
+    const_iterator end() const { return const_iterator(m_data + m_size); }
 };
