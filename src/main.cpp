@@ -1,7 +1,9 @@
 #include <iostream>
 #include <string>
 #include <utility>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include "sequential_container.hpp"
 #include "doubly_linked_list.hpp"
 #include "singly_linked_list.hpp"
@@ -50,8 +52,10 @@ void demonstrate(Container& c, const std::string& name) {
 }
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8); 
-    SetConsoleCP(CP_UTF8);     
+    #ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+    #endif   
     std::cout << "Лабораторная работа №3. Реализация контейнеров.\n";
 
     SequentialContainer<int> seq;
